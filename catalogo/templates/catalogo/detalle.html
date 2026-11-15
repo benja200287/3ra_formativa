@@ -1,28 +1,191 @@
 {% extends 'catalogo/base.html' %}
 {% load catalogo_format %}
 
-{% block title %}{{ juego.nombre }} | Tienda de Juegos{% endblock %}
+{% block title %}{{ juego.nombre }} | Tienda de juegos de mesas{% endblock %}
+
+{% block styles %}
+    <style>
+        .detalle {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            align-items: start;
+            gap: 1.25rem;
+        }
+
+        .detalle__imagen,
+        .detalle__info {
+            padding: 1.25rem;
+            border: 1px solid #e1e7e8;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgb(38 50 56 / 6%);
+        }
+
+        .detalle__imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            background: #f0f3f1;
+        }
+
+        .detalle__imagen img {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            height: 260px;
+            object-fit: contain;
+        }
+
+        .detalle__categoria {
+            display: inline-block;
+            margin: 0 0 0.75rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            background: #e8f1ed;
+            color: #356b60;
+            font-size: 0.9rem;
+        }
+
+        .detalle__info h2 {
+            margin: 0 0 0.75rem;
+            color: #244b46;
+        }
+
+        .detalle__descripcion {
+            color: #65716f;
+            line-height: 1.55;
+        }
+
+        .detalle__datos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin: 1.25rem 0;
+        }
+
+        .detalle__dato {
+            padding: 0.75rem;
+            border-radius: 7px;
+            background: #f5f7f8;
+        }
+
+        .detalle__dato dt {
+            color: #65716f;
+            font-size: 0.85rem;
+        }
+
+        .detalle__dato dd {
+            margin: 0.25rem 0 0;
+            font-weight: 600;
+        }
+
+        .detalle__precio {
+            margin: 1rem 0;
+            color: #244b46;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .detalle__estado {
+            margin: 0 0 1rem;
+            color: #356b60;
+            font-weight: 600;
+        }
+
+        .detalle__estado--agotado {
+            color: #b42318;
+        }
+
+        .detalle__acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .detalle__acciones a {
+            display: inline-block;
+            padding: 0.7rem 1rem;
+            border: 1px solid #356b60;
+            border-radius: 6px;
+            color: #356b60;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .detalle__acciones a:hover {
+            background: #e8f1ed;
+        }
+
+        .detalle__acciones .detalle__comprar {
+            background: #356b60;
+            color: #fff;
+        }
+
+        .detalle__acciones .detalle__comprar:hover {
+            background: #28564d;
+        }
+
+        @media (max-width: 700px) {
+            .detalle {
+                grid-template-columns: 1fr;
+            }
+
+            .detalle__imagen {
+                min-height: 220px;
+            }
+
+            .detalle__imagen img {
+                height: 210px;
+            }
+        }
+    </style>
+{% endblock %}
 
 {% block content %}
-    <h1>{{ juego.nombre }}</h1>
-    <p>{{ juego.descripcion }}</p>
-    <p>Categoría: {{ juego.categoria.nombre }}</p>
-    <p>Edad recomendada: {{ juego.edad_minima }}</p>
-    <p>Stock: {{ juego.stock }}</p>
-    <p>Disponible: {{ juego.disponible }}</p>
-    <p>Precio: {{ juego.precio|clp }} CLP</p>
-    <img src="{{ juego.imagen.url }}" alt="{{ juego.nombre }}">
-    
+    <article class="detalle">
+        <div class="detalle__imagen">
+            <img src="{{ juego.imagen.url }}" alt="{{ juego.nombre }}">
+        </div>
+        <section class="detalle__info" aria-labelledby="detalle-titulo">
+            <p class="detalle__categoria">{{ juego.categoria.nombre }}</p>
+            <h2 id="detalle-titulo">{{ juego.nombre }}</h2>
+            <p class="detalle__descripcion">{{ juego.descripcion }}</p>
 
-    {% if juego.stock > 0 %}
-        <p>Producto disponible</p>
-        <a href="{% url 'pedido' juego.id %}">Realizar pedido</a>
-    {% else %}
-        <p>Producto agotado</p>
-    {% endif %}
+            <dl class="detalle__datos">
+                <div class="detalle__dato">
+                    <dt>Edad recomendada</dt>
+                    <dd>{{ juego.edad_minima }}+</dd>
+                </div>
+                <div class="detalle__dato">
+                    <dt>Jugadores</dt>
+                    <dd>{{ juego.cantidad_jugadores }}</dd>
+                </div>
+                <div class="detalle__dato">
+                    <dt>Stock</dt>
+                    <dd>{{ juego.stock }}</dd>
+                </div>
+                <div class="detalle__dato">
+                    <dt>Disponibilidad</dt>
+                    <dd>{% if juego.disponible and juego.stock > 0 %}Disponible{% else %}No disponible{% endif %}</dd>
+                </div>
+            </dl>
 
-<br>
-    <a href="{% url 'inicio' %}">Volver al catálogo</a>
-</br>
+            <p class="detalle__precio">{{ juego.precio|clp }} CLP</p>
 
+            {% if juego.disponible and juego.stock > 0 %}
+                <p class="detalle__estado">Disponible para pedido</p>
+            {% else %}
+                <p class="detalle__estado detalle__estado--agotado">Producto no disponible</p>
+            {% endif %}
+
+            <div class="detalle__acciones">
+                {% if juego.disponible and juego.stock > 0 %}
+                    <a class="detalle__comprar" href="{% url 'pedido' juego.id %}">Realizar pedido</a>
+                {% endif %}
+                <a href="{% url 'inicio' %}">Volver al catálogo</a>
+            </div>
+        </section>
+    </article>
 {% endblock %}

@@ -1,10 +1,185 @@
 {% extends 'catalogo/base.html' %}
+{% load catalogo_format %}
+
+{% block title %}Realizar pedido | Tienda de juegos de mesas{% endblock %}
+
+{% block styles %}
+    <style>
+        .pedido-intro {
+            margin-bottom: 1.25rem;
+        }
+
+        .pedido-intro h2 {
+            margin: 0 0 0.4rem;
+            color: #244b46;
+        }
+
+        .pedido-intro p {
+            margin: 0;
+            color: #65716f;
+        }
+
+        .pedido-grid {
+            display: grid;
+            grid-template-columns: minmax(240px, 0.9fr) minmax(320px, 1.1fr);
+            align-items: start;
+            gap: 1.25rem;
+        }
+
+        .pedido-resumen,
+        .pedido-formulario {
+            padding: 1.25rem;
+            border: 1px solid #e1e7e8;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgb(38 50 56 / 6%);
+        }
+
+        .pedido-resumen h3,
+        .pedido-formulario h3 {
+            margin: 0 0 1rem;
+            color: #244b46;
+        }
+
+        .pedido-resumen__imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 160px;
+            margin-bottom: 0.9rem;
+            border-radius: 6px;
+            background: #f0f3f1;
+        }
+
+        .pedido-resumen__imagen img {
+            width: 100%;
+            max-width: 220px;
+            height: 100%;
+            padding: 0.4rem;
+            object-fit: contain;
+        }
+
+        .pedido-resumen p {
+            margin: 0.55rem 0;
+            color: #65716f;
+        }
+
+        .pedido-resumen__nombre {
+            color: #263238 !important;
+            font-size: 1.1rem;
+        }
+
+        .pedido-resumen__precio {
+            margin-top: 0.8rem !important;
+            padding-top: 0.8rem;
+            border-top: 1px solid #e1e7e8;
+            color: #244b46;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .pedido-formulario form p {
+            margin: 0 0 1rem;
+        }
+
+        .pedido-formulario label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .pedido-formulario input {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 42px;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid #cbd5d3;
+            border-radius: 6px;
+            color: inherit;
+            font: inherit;
+        }
+
+        .pedido-formulario input:focus {
+            border-color: #356b60;
+            outline: 2px solid rgb(53 107 96 / 18%);
+        }
+
+        .pedido-formulario .errorlist {
+            margin: 0 0 0.5rem;
+            padding-left: 1.25rem;
+            color: #b42318;
+        }
+
+        .pedido-formulario button,
+        .pedido-enlace {
+            display: inline-block;
+            padding: 0.7rem 1rem;
+            border: 0;
+            border-radius: 6px;
+            background: #356b60;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .pedido-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .pedido-enlace {
+            background: #fff;
+            border: 1px solid #356b60;
+            color: #356b60;
+        }
+
+        .pedido-formulario button:hover,
+        .pedido-enlace:hover {
+            background: #28564d;
+            color: #fff;
+        }
+
+        @media (max-width: 700px) {
+            .pedido-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+{% endblock %}
 
 {% block content %}
-    <h1>Realizar Pedido</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Enviar Pedido</button>
-    </form>
+    <section class="pedido-intro">
+        <h2>Completa tu pedido</h2>
+        <p>Revisa el juego y tus datos antes de confirmar.</p>
+    </section>
+
+    <div class="pedido-grid">
+        <section class="pedido-resumen" aria-labelledby="pedido-juego">
+            <h3 id="pedido-juego">Resumen del juego</h3>
+            <div class="pedido-resumen__imagen">
+                <img src="{{ juego.imagen.url }}" alt="{{ juego.nombre }}">
+            </div>
+            <p class="pedido-resumen__nombre"><strong>{{ juego.nombre }}</strong></p>
+            <p>Categoría: {{ juego.categoria.nombre }}</p>
+            <p>Unidades disponibles: {{ juego.stock }}</p>
+            <p class="pedido-resumen__precio">Precio: {{ juego.precio|clp }} CLP por unidad</p>
+        </section>
+
+        <section class="pedido-formulario" aria-labelledby="pedido-datos">
+            <h3 id="pedido-datos">Tus datos</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Realizar pedido</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="pedido-acciones">
+        <a class="pedido-enlace" href="{% url 'inicio' %}">Volver al catálogo</a>
+    </div>
 {% endblock %}

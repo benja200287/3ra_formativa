@@ -1,13 +1,112 @@
 {% extends 'catalogo/base.html' %}
 {% load catalogo_format %}
+
+{% block title %}Pedido confirmado | Tienda de juegos de mesas{% endblock %}
+
+{% block styles %}
+    <style>
+        .confirmacion {
+            max-width: 680px;
+            margin: 1rem auto;
+            padding: clamp(1.25rem, 4vw, 2rem);
+            border: 1px solid #e1e7e8;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgb(38 50 56 / 6%);
+        }
+
+        .confirmacion__estado {
+            display: inline-block;
+            margin: 0 0 0.75rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            background: #e8f1ed;
+            color: #356b60;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .confirmacion h2 {
+            margin: 0 0 0.5rem;
+            color: #244b46;
+        }
+
+        .confirmacion__mensaje {
+            margin: 0 0 1.25rem;
+            color: #65716f;
+            line-height: 1.5;
+        }
+
+        .confirmacion__datos {
+            margin: 0 0 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #f5f7f8;
+        }
+
+        .confirmacion__datos p {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 0;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #e1e7e8;
+        }
+
+        .confirmacion__datos p:last-child {
+            border-bottom: 0;
+        }
+
+        .confirmacion__total {
+            color: #244b46;
+            font-weight: 700;
+        }
+
+        .confirmacion__acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .confirmacion__acciones a {
+            display: inline-block;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            background: #356b60;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .confirmacion__acciones a:hover {
+            background: #28564d;
+        }
+
+        @media (max-width: 480px) {
+            .confirmacion__datos p {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+        }
+    </style>
+{% endblock %}
+
 {% block content %}
-    <h1>Pedido realizado con éxito</h1>
-    <p>Gracias por tu compra, {{ pedido.nombre_cliente }}. Tu pedido ha sido registrado correctamente.</p>
-    <p>Detalles del pedido:</p>
-    <ul>
-        <li>Juego: {{ pedido.juego.nombre }}</li>
-        <li>Cantidad: {{ pedido.cantidad }}</li>
-        <li>Total: {{ total_precio|clp }} CLP</li>
-    </ul>
-    <a href="{% url 'inicio' %}">Volver al catálogo</a>
+    <section class="confirmacion" aria-labelledby="confirmacion-titulo">
+        <p class="confirmacion__estado">Pedido confirmado</p>
+        <h2 id="confirmacion-titulo">¡Gracias, {{ pedido.nombre_cliente }}!</h2>
+        <p class="confirmacion__mensaje">Tu pedido se registró correctamente. Guarda el código para consultar los detalles.</p>
+
+        <div class="confirmacion__datos">
+            <p><strong>Código del pedido</strong><span>{{ pedido.codigo }}</span></p>
+            <p><strong>Juego</strong><span>{{ pedido.juego.nombre }}</span></p>
+            <p><strong>Cantidad</strong><span>{{ pedido.cantidad }}</span></p>
+            <p class="confirmacion__total"><strong>Total</strong><span>{{ total_precio|clp }} CLP</span></p>
+        </div>
+
+        <div class="confirmacion__acciones">
+            <a href="{% url 'detalle' pedido.juego.id %}">Volver al juego</a>
+            <a href="{% url 'inicio' %}">Volver al catálogo</a>
+        </div>
+    </section>
 {% endblock %}
