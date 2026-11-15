@@ -1,6 +1,67 @@
 {% extends 'catalogo/base.html' %}
 {% load catalogo_format %}
 
+{% block title %}Tienda de juegos de mesas{% endblock %}
+
+{% block styles %}
+    <style>
+        .catalogo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 1rem;
+        }
+
+        .juego-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #d5d5d5;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .juego-card__imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            padding: 10px;
+            background: #f2f2f2;
+        }
+
+        .juego-card__imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .juego-card__contenido {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .juego-card__contenido h2,
+        .juego-card__contenido p {
+            margin: 0;
+        }
+
+        .juego-card__descripcion {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+
+        .juego-card__precio {
+            margin-top: auto !important;
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}
+
 {% block content %}
     <form method="get" action="{% url 'inicio' %}">
         <label for="buscar-juego">Buscar juegos</label>
@@ -23,15 +84,25 @@
         <button type="submit">Buscar</button>
     </form>
 
-    {% for juego in juegos %}
-        <article>
-            <h2>{{ juego.nombre }}</h2>
-            <img src="{{ juego.imagen.url }}" alt="{{ juego.nombre }}">
-            <p>Categoría: {{ juego.categoria.nombre }}</p>
-            <p>Precio: {{ juego.precio|clp }} CLP</p>
-            <a href="{% url 'detalle' juego.id %}">Ver detalles</a>
-        </article>
-    {% empty %}
-        <p>No se encontraron juegos disponibles.</p>
-    {% endfor %}
+    <section class="catalogo-grid" aria-label="Juegos disponibles">
+        {% for juego in juegos %}
+            <article class="juego-card">
+                <div class="juego-card__imagen">
+                    <img src="{{ juego.imagen.url }}" alt="{{ juego.nombre }}">
+                </div>
+                <div class="juego-card__contenido">
+                    <h2>{{ juego.nombre }}</h2>
+                    <p>Categoría: {{ juego.categoria.nombre }}</p>
+                    <p class="juego-card__descripcion">{{ juego.descripcion }}</p>
+                    <p>Edad recomendada: {{ juego.edad_minima }}+</p>
+                    <p>Jugadores: {{ juego.cantidad_jugadores }}</p>
+                    <p>Stock: {{ juego.stock }}</p>
+                    <p class="juego-card__precio">{{ juego.precio|clp }} CLP</p>
+                    <a href="{% url 'detalle' juego.id %}">Ver detalles</a>
+                </div>
+            </article>
+        {% empty %}
+            <p>No se encontraron juegos disponibles.</p>
+        {% endfor %}
+    </section>
 {% endblock %}

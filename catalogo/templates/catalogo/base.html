@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Tienda de Juegos{% endblock %}</title>
+    <title>{% block title %}Tienda de juegos de mesas{% endblock %}</title>
+    {% block styles %}{% endblock %}
 </head>
 <body>
     <header>
-        <h1>Tienda de Juegos</h1>
+        <h1>Tienda de juegos de mesas</h1>
         <nav>
             <ul>
                 <li><a href="{% url 'inicio' %}">Inicio</a></li>
