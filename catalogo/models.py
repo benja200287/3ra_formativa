@@ -1,3 +1,4 @@
+from uuid import uuid4
 from django.db import models
 
 # Create your models here.
@@ -29,13 +30,25 @@ class Pedido(models.Model):
     email_cliente = models.EmailField()
     telefono_cliente = models.CharField(max_length=20)
     cantidad = models.PositiveIntegerField()
+    precio_unitario = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     fecha_pedido = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"Pedido {self.codigo} - {self.nombre_cliente}"
 
+    def total(self):
+        if self.cantidad is None:
+            return None
+        if base is None and self.juego_id:
+            base = self.juego.precio
+        if base is None:
+            return None
+        return base * self.cantidad
+
+
     def save(self, *args, **kwargs):
+        if self.precio_unitario is None and self.juego_id:
+            self.precio_unitario = self.juego.precio
         if not self.codigo:
-            ultimo = Pedido.objects.count() + 1
-            self.codigo = f"PED-{ultimo:04d}"
+            self.codigo = f"PED-{uuid4().hex[:8].upper()}"
         super().save(*args, **kwargs)
