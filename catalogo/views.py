@@ -5,6 +5,18 @@ from .models import Juego, Categoria, Pedido
 from rest_framework import viewsets
 from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
 
+class JuegoViewSet(viewsets.ModelViewSet):
+    queryset = Juego.objects.all()
+    serializer_class = JuegoSerializer
+
+class CategoriaViewSet(viewsets.ModelViewSet):
+    queryset = Categoria.objects.all()
+    serializer_class = CategoriaSerializer
+
+class PedidoViewSet(viewsets.ModelViewSet):
+    queryset = Pedido.objects.all()
+    serializer_class = PedidoSerializer
+
 # Create your views here.
 def inicio(request):
     nombre = request.GET.get('nombre', '').strip()
