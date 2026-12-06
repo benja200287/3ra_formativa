@@ -2,6 +2,8 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import PedidoForm
 from .models import Juego, Categoria, Pedido
+from rest_framework import viewsets
+from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
 
 # Create your views here.
 def inicio(request):

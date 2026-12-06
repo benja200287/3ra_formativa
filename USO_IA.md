@@ -47,3 +47,11 @@ Importar serializers desde rest_framework y los modelos Categoria, Juego y Pedid
 Definir tres clases que hereden de serializers.ModelSerializer —CategoriaSerializer, JuegoSerializer y PedidoSerializer— configurando cada Meta con model apuntando a su modelo respectivo y fields = '__all__' como base inicial.
 Solución:
 creo el serializer.py en catalogo y importo el serializer y los modelos. además, se definen las clases para los 3 modelos (pedidos, categorias y juego), configurados con META y su modelo y los fields quedan en ALL para iniciar.
+
+Prompt 2  (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+necesito crear la API en views.py que necesito para conectar los serializer con sus modelos
+resultado IA:
+Importar viewsets desde rest_framework, los modelos Categoria, Juego y Pedido desde .models, y CategoriaSerializer, JuegoSerializer y PedidoSerializer desde .serializers.
+Definir CategoriaViewSet, JuegoViewSet y PedidoViewSet heredando de viewsets.ModelViewSet, asignando en cada uno su queryset inicial (objects.all()) y su serializer_class.
+Solución:
+se define los viewsets para cada clase, con un queryset que trae todos los datos serializaer class que trae su clase serializada.
