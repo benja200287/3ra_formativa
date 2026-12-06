@@ -38,3 +38,12 @@ me explicó que renderizar directamente pedido_exitoso.html como respuesta a una
 Solución:
 en views.py implementa la redirección hacia pedido_exitoso con su ruta en urls.py e hice pruebas para ver que no se esta duplicando el registro del pedido.
 
+Prompts TALLER FINAL:
+Prompt 1 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+Si creo el serializer.py como serializo los modelos de models.py
+Resultado:
+Crear el archivo serializers.py dentro de la app del proyecto (catalogo o el nombre que tenga tu app).
+Importar serializers desde rest_framework y los modelos Categoria, Juego y Pedido desde .models.
+Definir tres clases que hereden de serializers.ModelSerializer —CategoriaSerializer, JuegoSerializer y PedidoSerializer— configurando cada Meta con model apuntando a su modelo respectivo y fields = '__all__' como base inicial.
+Solución:
+creo el serializer.py en catalogo y importo el serializer y los modelos. además, se definen las clases para los 3 modelos (pedidos, categorias y juego), configurados con META y su modelo y los fields quedan en ALL para iniciar.
