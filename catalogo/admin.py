@@ -1,6 +1,12 @@
 from django.contrib import admin
 from .models import Categoria, Juego, Pedido
 
+def formato_clp(valor):
+    if valor is None:
+        return "-"
+    monto = int(round(float(valor)))
+    return f"${monto:,}".replace(",", ".")
+
 # Register your models here.
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
@@ -9,12 +15,23 @@ class CategoriaAdmin(admin.ModelAdmin):
 
 @admin.register(Juego)
 class JuegoAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'categoria', 'cantidad_jugadores', 'edad_minima', 'disponible', 'stock', 'precio')
+    list_display = ('nombre', 'categoria', 'cantidad_jugadores', 'edad_minima', 'disponible', 'stock', 'precio_clp', 'imagen')
     list_filter = ('categoria', 'disponible')
     search_fields = ('nombre',)
 
+    @admin.display(description='Precio', ordering='precio')
+    def precio_clp(self, obj):
+        return formato_clp(obj.precio)
+
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
-    list_display = ('codigo', 'juego', 'nombre_cliente', 'email_cliente', 'telefono_cliente', 'cantidad', 'fecha_pedido')
+    list_display = ('codigo', 'juego', 'nombre_cliente', 'email_cliente', 'telefono_cliente', 'cantidad', 'fecha_pedido', 'precio_total_clp')
+    list_filter = ('juego',)
     search_fields = ('codigo', 'nombre_cliente', 'email_cliente')
+
+    @admin.display(description='Precio Total')
+    def precio_total_clp(self, obj):
+        return formato_clp(obj.total())
+
+
 

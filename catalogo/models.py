@@ -39,6 +39,7 @@ class Pedido(models.Model):
     def total(self):
         if self.cantidad is None:
             return None
+        base = self.precio_unitario
         if base is None and self.juego_id:
             base = self.juego.precio
         if base is None:
