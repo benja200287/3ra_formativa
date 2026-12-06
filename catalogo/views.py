@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .forms import PedidoForm
 from .models import Juego, Categoria, Pedido
 
@@ -51,15 +51,16 @@ def pedido(request, juego_id):
                         telefono_cliente=form.cleaned_data['telefono_cliente'],
                         cantidad=cantidad,
                     )
-
-                    total_precio = pedido.juego.precio * pedido.cantidad
                     juego.stock -= cantidad
                     if juego.stock == 0:
                         juego.disponible = False
                     juego.save(update_fields=['stock', 'disponible'])
-                    return render(request, 'catalogo/pedido_exitoso.html', {'pedido': pedido, 'total_precio': total_precio})
-                
+                    return redirect('pedido_exitoso', codigo=pedido.codigo)                
                   
     else:
         form = PedidoForm()
     return render(request, 'catalogo/pedido.html', {'form': form, 'juego': juego})
+
+def pedido_exitoso(request, codigo):
+    pedido = get_object_or_404(Pedido, codigo=codigo)
+    return render(request, 'catalogo/pedido_exitoso.html', {'pedido': pedido, 'total_precio': pedido.total()})
