@@ -101,6 +101,7 @@
             <p><strong>Código del pedido</strong><span>{{ pedido.codigo }}</span></p>
             <p><strong>Juego</strong><span>{{ pedido.juego.nombre }}</span></p>
             <p><strong>Cantidad</strong><span>{{ pedido.cantidad }}</span></p>
+            <p><strong>Fecha y hora</strong><span>{{ pedido.fecha_pedido | date:"d/m/Y H:i" }}</span></p>
             <p class="confirmacion__total"><strong>Total</strong><span>{{ total_precio|clp }} CLP</span></p>
         </div>
 
