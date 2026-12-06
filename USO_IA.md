@@ -55,3 +55,13 @@ Importar viewsets desde rest_framework, los modelos Categoria, Juego y Pedido de
 Definir CategoriaViewSet, JuegoViewSet y PedidoViewSet heredando de viewsets.ModelViewSet, asignando en cada uno su queryset inicial (objects.all()) y su serializer_class.
 Solución:
 se define los viewsets para cada clase, con un queryset que trae todos los datos serializaer class que trae su clase serializada.
+
+Prompt 3 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como creo las rutas de la API
+resultado IA:
+propone configurar las rutas de la API en urls.py siguiendo estos pasos:
+Importar path e include desde django.urls y DefaultRouter desde rest_framework.routers.
+Importar CategoriaViewSet, JuegoViewSet y PedidoViewSet desde .views.
+Crear una instancia router = DefaultRouter() y registrar cada recurso con router.register(...): categorias (CategoriaViewSet), juegos (JuegoViewSet) y pedidos (PedidoViewSet).
+solución:
+Conecte las rutas las rutas de la API con DefaultRouter bajo la api/categorias, juegos y pedidos manteniendo las rutas de la 3ra sumativa
