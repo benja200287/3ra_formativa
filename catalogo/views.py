@@ -1,5 +1,8 @@
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.models import User
+from django.contrib.auth import login
+from .forms import RegistroForm
 from .forms import PedidoForm
 from .models import Juego, Categoria, Pedido
 from rest_framework import viewsets
@@ -78,3 +81,16 @@ def pedido(request, juego_id):
 def pedido_exitoso(request, codigo):
     pedido = get_object_or_404(Pedido, codigo=codigo)
     return render(request, 'catalogo/pedido_exitoso.html', {'pedido': pedido, 'total_precio': pedido.total()})
+
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.set_password(form.cleaned_data['password'])
+            user.save()
+            login(request, user)
+            return redirect('inicio')
+    else:
+        form = RegistroForm()
+    return render(request, 'catalogo/registro.html', {'form': form})

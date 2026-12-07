@@ -76,3 +76,11 @@ solución:
 cree un formulario de registro en forms.py clases para validar correo y contraseña (contraseñas 2 veces para confirmar su validación que sea la misma) y el correo que no se repita y que se complete su campo que no se deje vacío.
 
 uso de inline suggetions: para agregar al formulario de registro el nombre y apellido en fields de registroForm.
+
+Prompt 5 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como registro la vista del formulario de registro de usuario:
+la IA me indico que en views.py añadir from django.contrib.auth.models import User (trae el modelo de usuario de django), from django.contrib.auth import login (trae la función de login de django), from .forms import RegistroForm (para traer el registroForm del forms.py) 
+resultado IA:
+La IA me indicó crear un formulario de registro llamado RegistroForm en el archivo forms.py utilizando ModelForm y el modelo User de Django. También me indicó agregar los campos username, first_name, last_name, email, password y password_confirm, además de implementar validaciones para verificar que el correo electrónico fuera obligatorio, que no existiera otro usuario registrado con el mismo correo y que la contraseña coincidiera con su confirmación
+solución:
+importe el from django.contrib.auth.models import User /para traer el modelo de user de django/, from django.contrib.auth import login /para traer función de login/. e importe el from .forms import RegistroForm /para traer el RegistroForm del forms.py/ y defino registro el cual recibe los datos ingresados en el formulario, la función revisa si el metodo es POST revisa que las validaciones sean validas y xon form.save guarda el objeto usuario temporalmente. con set_password guarda la contraseña de forma cifrada guarda el usuario con user.save(). inicio sesión automaticamente con login (request, user) y redirecciona al inicio con return redirect('inicio'). en caso de que, el usuario ingresa por primera vez le muestra el formulario de registro. 
