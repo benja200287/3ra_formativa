@@ -74,3 +74,5 @@ La IA me indicó agregar un formulario de registro de usuarios en el archivo for
 
 solución:
 cree un formulario de registro en forms.py clases para validar correo y contraseña (contraseñas 2 veces para confirmar su validación que sea la misma) y el correo que no se repita y que se complete su campo que no se deje vacío.
+
+uso de inline suggetions: para agregar al formulario de registro el nombre y apellido en fields de registroForm.
