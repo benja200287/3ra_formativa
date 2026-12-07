@@ -65,3 +65,12 @@ Importar CategoriaViewSet, JuegoViewSet y PedidoViewSet desde .views.
 Crear una instancia router = DefaultRouter() y registrar cada recurso con router.register(...): categorias (CategoriaViewSet), juegos (JuegoViewSet) y pedidos (PedidoViewSet).
 solución:
 Conecte las rutas las rutas de la API con DefaultRouter bajo la api/categorias, juegos y pedidos manteniendo las rutas de la 3ra sumativa
+
+Prompt 4 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como creo las cuentas de usuario en el sitio  donde cualquier persona que ingrese al sitio cree su cuenta con su nombre de usuario, correo y contraseña que se escriba 2 veces para poder y las 2 veces debe coincidir para validar. correo obligatorio y no se puede repetir el correo entre distintas cuentas. con la cuenta creada se debe poder iniciar sesión y cerrar sesión.  el menu de la plantilla base muestra el nombre de la persona la opción de salir cuando hay sesión y las opciones de entrar y registrarse cuando no la hay. el catalogo y el detalle de los juegos se siguen viendo sin iniciar sesión pero para hacer la compra se debe requerir sesión iniciada.
+
+resultado IA:
+La IA me indicó agregar un formulario de registro de usuarios en el archivo forms.py mediante una clase RegistroForm basada en ModelForm. También me indicó implementar validaciones para que el correo electrónico fuera obligatorio, verificar que no existieran correos repetidos entre usuarios y comprobar que las dos contraseñas ingresadas coincidieran antes de permitir el registro. Además, me explicó cómo integrar este formulario posteriormente con las vistas de registro, inicio de sesión y cierre de sesión de Django para cumplir los requisitos del Taller Final.
+
+solución:
+cree un formulario de registro en forms.py clases para validar correo y contraseña (contraseñas 2 veces para confirmar su validación que sea la misma) y el correo que no se repita y que se complete su campo que no se deje vacío.
