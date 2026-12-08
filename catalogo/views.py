@@ -67,8 +67,9 @@ def pedido(request, juego_id):
                     pedido = Pedido.objects.create(
                         usuario=request.user,
                         juego=juego,
-                        nombre_cliente=form.cleaned_data['nombre_cliente'],
-                        email_cliente=form.cleaned_data['email_cliente'],
+                        nombre_cliente=request.user.first_name,
+                        apellido_cliente=request.user.last_name,
+                        email_cliente=request.user.email,
                         telefono_cliente=form.cleaned_data['telefono_cliente'],
                         cantidad=cantidad,
                     )
