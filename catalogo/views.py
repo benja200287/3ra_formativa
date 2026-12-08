@@ -68,7 +68,6 @@ def pedido(request, juego_id):
                         usuario=request.user,
                         juego=juego,
                         nombre_cliente=request.user.first_name,
-                        apellido_cliente=request.user.last_name,
                         email_cliente=request.user.email,
                         telefono_cliente=form.cleaned_data['telefono_cliente'],
                         cantidad=cantidad,

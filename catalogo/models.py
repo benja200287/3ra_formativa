@@ -38,7 +38,7 @@ class Pedido(models.Model):
         return f"Pedido {self.codigo} - {self.nombre_cliente}"
 
     usuario = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
-    
+
 
 
     def total(self):
