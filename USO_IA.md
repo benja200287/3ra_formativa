@@ -105,3 +105,9 @@ creo un menu dinamico en base.html que permita redireccionar al inicio que de la
 La IA copilot me indica que debiera comenzar a restringir el hacer pedidos a usuarios no autenticados y configurar la redirección al login en settings.py con LOGIN_URL = /'login'/. 
 Solución:
 implemento form /django.contrib.auth.decorators import login_ required/ y agrego @login_required sobre la definición de pedido e implemento la redirección del login cuando se quiere hacer un pedido sin autenticar la cuenta. 
+
+
+La IA copilot me indica que debo asociar el pedido a el usuario autenticado que hace un pedido. Me indica que debo importar el /from django.contrib.auth.models import User/ y dentro de pedido agregar usuario = models.ForeignKey(User, on_delete=models CASCADE).
+Solución: 
+Importo el /from django.contrib.auth.models import User/ para relacionar el usuario con el pedido   /usuario = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)/ que cada pedido queda asociado a un usuario y si un usuario se borra se borran todos sus pedidos, null = true permite que los pedidos ya registrados sigan existiendo sin usuario asociado. Blank=True no obliga a llenar los campos de formulario. 
+

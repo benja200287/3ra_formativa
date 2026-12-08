@@ -1,5 +1,6 @@
 from uuid import uuid4
 from django.db import models
+from django.contrib.auth.models import User
 
 # Create your models here.
 class Categoria(models.Model):
@@ -35,6 +36,10 @@ class Pedido(models.Model):
 
     def __str__(self):
         return f"Pedido {self.codigo} - {self.nombre_cliente}"
+
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    
+
 
     def total(self):
         if self.cantidad is None:
