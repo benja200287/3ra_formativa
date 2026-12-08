@@ -135,3 +135,5 @@ Resultado IA:
 La IA copilot Microsoft  me indicó modificar la vista pedido_exitoso() para filtrar el comprobante por código y usuario autenticado al mismo tiempo. De esta forma, un usuario solamente puede acceder a los comprobantes asociados a su cuenta, mejorando la seguridad y evitando el acceso a compras pertenecientes a otros usuarios.
 Solución:
 Añado en la definición de pedido_exitoso @login_required y en /pedido=get_object_or_404/ agrego /usuario=request.user/ para proteger que solo el usuario que realizo el pedido pueda accdeder a ese comprobante.
+
+con la Ayuda de In-line suggestions agrego el nombre, email y el telefono al comprobante en confirmación de datos en pedido_exitoso.html
