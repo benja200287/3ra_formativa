@@ -84,3 +84,11 @@ resultado IA:
 La IA me indicó crear un formulario de registro llamado RegistroForm en el archivo forms.py utilizando ModelForm y el modelo User de Django. También me indicó agregar los campos username, first_name, last_name, email, password y password_confirm, además de implementar validaciones para verificar que el correo electrónico fuera obligatorio, que no existiera otro usuario registrado con el mismo correo y que la contraseña coincidiera con su confirmación
 solución:
 importe el from django.contrib.auth.models import User /para traer el modelo de user de django/, from django.contrib.auth import login /para traer función de login/. e importe el from .forms import RegistroForm /para traer el RegistroForm del forms.py/ y defino registro el cual recibe los datos ingresados en el formulario, la función revisa si el metodo es POST revisa que las validaciones sean validas y xon form.save guarda el objeto usuario temporalmente. con set_password guarda la contraseña de forma cifrada guarda el usuario con user.save(). inicio sesión automaticamente con login (request, user) y redirecciona al inicio con return redirect('inicio'). en caso de que, el usuario ingresa por primera vez le muestra el formulario de registro. 
+
+Prompt 6 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como accedo a las rutas de login y logout para acceder al formulario de registro de usuario.
+respuesta IA:
+La ia me indicó que en urls.py debia importar el from django.contrib.auth import views as auth_views /que importa las vistas de importa las vista de autenticación que ya vienen incluida en Django/ copilot microsoft me indico que debia incluir en urlpatterns = [] el path de login y logout.
+Solución:
+importo el from django.contrib.auth import views as auth_views para importar la vista de autenticación y en urlpatterns =[] incluyo las rutas de login y logout y in-line suggestion me sugirió registrar la ruta de registro la cual no tenia registrada y que dirige al formulario de registro.
+ 
