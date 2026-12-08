@@ -94,3 +94,10 @@ importo el from django.contrib.auth import views as auth_views para importar la 
  
 In-line suggestions para crear el login.html
 creo el login.html dentro de templates in line suggestions me sugiere crear el div contenedor para el login. El metodo es post y envia las credenciales a django. elenvio de datos se protege con un token csrf, con {{form.as.p}} trae los campos del formulario (usuario y contraseña) y envia los datos ingeresados con el boton Iniciar sesión. además,  si el usuario no esta registrado muestra un parrafo "¿No tienes una cuenta?" y una url que envia al registro de nuevo usuario.
+
+Prompt 7 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como implemento el cierre de sesión logout.
+resultado IA:
+La IA me indicó modificar la plantilla base.html incorporando una estructura condicional mediante user.is_authenticated para mostrar diferentes opciones de navegación según el estado de autenticación del usuario. Se agregó la visualización del nombre del usuario autenticado junto con la opción de cerrar sesión cuando existe una sesión activa. En caso contrario, se muestran las opciones para iniciar sesión y registrarse. Esta implementación permite adaptar dinámicamente el menú de navegación y cumplir con el requisito del Taller Final relacionado con la gestión de cuentas de usuario.
+solución:
+creo un menu dinamico en base.html que permita redireccionar al inicio que de la bienvenida al usuario y que permita cerrrar sesión. además, agrego first_name del admin desde el panel de django para poder probar: Bienvenido, {{ user.first_name }}.
