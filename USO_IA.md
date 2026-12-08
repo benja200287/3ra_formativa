@@ -92,3 +92,5 @@ La ia me indicó que en urls.py debia importar el from django.contrib.auth impor
 Solución:
 importo el from django.contrib.auth import views as auth_views para importar la vista de autenticación y en urlpatterns =[] incluyo las rutas de login y logout y in-line suggestion me sugirió registrar la ruta de registro la cual no tenia registrada y que dirige al formulario de registro.
  
+In-line suggestions para crear el login.html
+creo el login.html dentro de templates in line suggestions me sugiere crear el div contenedor para el login. El metodo es post y envia las credenciales a django. elenvio de datos se protege con un token csrf, con {{form.as.p}} trae los campos del formulario (usuario y contraseña) y envia los datos ingeresados con el boton Iniciar sesión. además,  si el usuario no esta registrado muestra un parrafo "¿No tienes una cuenta?" y una url que envia al registro de nuevo usuario.
