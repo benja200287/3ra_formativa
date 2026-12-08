@@ -66,9 +66,9 @@
         <h1>Tienda de juegos de mesas</h1>
         <nav>
             <ul>
-                <li><a href="{% url 'inicio' %}">Inicio</a></li>
-                {%if user.is_authenticated %}
+            {%if user.is_authenticated %}
                     <li>Bienvenido, {{ user.first_name }}</li>
+                    <li><a href="{% url 'inicio' %}">Inicio</a></li>
                     <li><a href="{% url 'logout' %}">Cerrar sesión</a></li>
                 {% else %}
                     <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
