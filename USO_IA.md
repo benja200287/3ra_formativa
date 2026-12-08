@@ -137,3 +137,10 @@ Solución:
 Añado en la definición de pedido_exitoso @login_required y en /pedido=get_object_or_404/ agrego /usuario=request.user/ para proteger que solo el usuario que realizo el pedido pueda accdeder a ese comprobante.
 
 con la Ayuda de In-line suggestions agrego el nombre, email y el telefono al comprobante en confirmación de datos en pedido_exitoso.html
+
+Prompt 11 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+Al cerrar sesión la pagina responde con error 405 ya que no existe el flujo para cerrar sesión y redireccionar al login.
+resultado IA:
+La IA indicó reemplazar el enlace de cierre de sesión por un formulario que realiza una solicitud POST hacia la ruta logout. Esto se debe a que Django 5 utiliza LogoutView, la cual por motivos de seguridad requiere una petición POST para finalizar una sesión. Se añadió un formulario con method="post" y el token de seguridad csrf_token, que protege contra solicitudes maliciosas. Cuando el usuario presiona el botón "Cerrar sesión", el navegador envía una petición POST a la URL de logout, Django ejecuta LogoutView, elimina la sesión activa y finalmente redirige al usuario a la página de inicio mediante la configuración next_page='inicio'. Esta modificación elimina el error HTTP 405 que se producía al intentar cerrar sesión mediante un enlace tradicional que realizaba una petición GET.
+solución:
+cambio el enlace de cierre de sesión asi que añado el formulario con solicitud tipo post con un token de seguridad en la solicitud /csrf/. ya no responde con error 405 ahora si se puede cerrar sesión. 
