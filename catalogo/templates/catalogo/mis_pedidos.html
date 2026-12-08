@@ -1,0 +1,29 @@
+{% extends 'catalogo/base.html' %}{% block content %}
+    <h2>Mis Pedidos</h2>
+    {% if pedidos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Juego</th>
+                    <th>Fecha</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                    <tr>
+                        <td>{{ pedido.codigo }}</td>
+                        <td>{{ pedido.juego.nombre }}</td>
+                        <td>{{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</td>
+                        <td>{{ pedido.cantidad }}</td>
+                        <td>${{ pedido.total|floatformat:2 }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No tienes pedidos realizados.</p>
+    {% endif %}
+{% endblock %}

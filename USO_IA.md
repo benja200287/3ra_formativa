@@ -119,4 +119,8 @@ solución:
 implemente una vista mis_pedidos() la cual sobre ella tiene /@login_required/ por que para acceder a ver los pedidos realizados se requiere el login del usuario. el usuario se loguea y se filtran los pedidos para mostrar los pedidos hechos por el usuario registrado y solo sus pedidos no pedidos de otros usuarios. ordenados de el pedido mas reciente por su fecha. finalmente se muestra el historial de compras del usuario logueado.
 
 La IA microsoft me reconoce un error como al realizar pedido solo se debe usar el campo para telefono y cantidad. debia cambiar /form.cleaned_data[]/ por /request.user./ en email y first_name. además, reconozco que me falta registro el apellido y agrego el /apellido_cliente=request.user.last_name/
- 
+
+Prompt 9 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+necesito crear la vista de mis_pedidos.html para poder mostrar los pedidos y ver si se estan filtrando solo los pedidos realizados pro el usuario autenticado.
+resultado IA:
+in-line suggestions me guía para hacer la vista .html de mis_pedidos  pero me da error de templates por que no me dio el {% endblock %} al final y la vista funciona correctamente.
