@@ -107,7 +107,14 @@ Solución:
 implemento form /django.contrib.auth.decorators import login_ required/ y agrego @login_required sobre la definición de pedido e implemento la redirección del login cuando se quiere hacer un pedido sin autenticar la cuenta. 
 
 
-La IA copilot me indica que debo asociar el pedido a el usuario autenticado que hace un pedido. Me indica que debo importar el /from django.contrib.auth.models import User/ y dentro de pedido agregar usuario = models.ForeignKey(User, on_delete=models CASCADE).
+La IA copilot microsoft me indica que debo asociar el pedido a el usuario autenticado que hace un pedido. Me indica que debo importar el /from django.contrib.auth.models import User/ y dentro de pedido agregar usuario = models.ForeignKey(User, on_delete=models CASCADE).
 Solución: 
 Importo el /from django.contrib.auth.models import User/ para relacionar el usuario con el pedido   /usuario = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)/ que cada pedido queda asociado a un usuario y si un usuario se borra se borran todos sus pedidos, null = true permite que los pedidos ya registrados sigan existiendo sin usuario asociado. Blank=True no obliga a llenar los campos de formulario. 
+
+Prompt 8 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+debo crear la vista de mis pedidos donde el usuario vea solo los pedidos que ha el ha realizado.
+resultado IA:
+La IA propuso implementar la vista:  mis_pedidos() protegida mediante @login_required para garantizar que únicamente los usuarios autenticados puedan acceder a ella. También indicó utilizar la consulta Pedido.objects.filter(usuario=request.user) para obtener los pedidos que ha realizado el usuario con la sesión iniciada, asi el usuario solo ve sus compras no las que ha hecho otro usuario. además, sugirió ordenar los resultados mediante order_by('-fecha_pedido') para mostrar primero los pedidos más recientes y utilizar la función render() para enviar la lista de pedidos a una plantilla HTML encargada de mostrar el historial de compras. 
+solución:
+implemente una vista mis_pedidos() la cual sobre ella tiene /@login_required/ por que para acceder a ver los pedidos realizados se requiere el login del usuario. el usuario se loguea y se filtran los pedidos para mostrar los pedidos hechos por el usuario registrado y solo sus pedidos no pedidos de otros usuarios. ordenados de el pedido mas reciente por su fecha. finalmente se muestra el historial de compras del usuario logueado.
 

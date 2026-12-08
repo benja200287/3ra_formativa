@@ -86,6 +86,12 @@ def pedido_exitoso(request, codigo):
     pedido = get_object_or_404(Pedido, codigo=codigo)
     return render(request, 'catalogo/pedido_exitoso.html', {'pedido': pedido, 'total_precio': pedido.total()})
 
+@login_required
+def mis_pedidos(request):
+    pedidos = Pedido.objects.filter(usuario=request.user).order_by('-fecha_pedido')
+    return render(request, 'catalogo/mis_pedidos.html', {'pedidos': pedidos})
+
+
 def registro(request):
     if request.method == 'POST':
         form = RegistroForm(request.POST)
