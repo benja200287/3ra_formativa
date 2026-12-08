@@ -70,6 +70,7 @@
                     <li>Bienvenido, {{ user.first_name }}</li>
                     <li><a href="{% url 'inicio' %}">Inicio</a></li>
                     <li><a href="{% url 'logout' %}">Cerrar sesión</a></li>
+                    <li><a href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
                 {% else %}
                     <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
                     <li><a href="{% url 'registro' %}">Registrarse</a></li>

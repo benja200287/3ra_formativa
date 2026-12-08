@@ -124,3 +124,8 @@ Prompt 9 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
 necesito crear la vista de mis_pedidos.html para poder mostrar los pedidos y ver si se estan filtrando solo los pedidos realizados pro el usuario autenticado.
 resultado IA:
 in-line suggestions me guía para hacer la vista .html de mis_pedidos  pero me da error de templates por que no me dio el {% endblock %} al final y la vista funciona correctamente.
+
+La IA microsoft me indica agregar la sección mis_pedidos al menú dinamico 
+solución con in-line suggestions:
+dentro del { %if user.is_authenticated %} agrego /href="{% url 'mis_pedidos' %}">Mis pedidos/
+ 
