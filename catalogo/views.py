@@ -83,8 +83,9 @@ def pedido(request, juego_id):
         form = PedidoForm()
     return render(request, 'catalogo/pedido.html', {'form': form, 'juego': juego})
 
+@login_required
 def pedido_exitoso(request, codigo):
-    pedido = get_object_or_404(Pedido, codigo=codigo)
+    pedido = get_object_or_404(Pedido, codigo=codigo, usuario=request.user)
     return render(request, 'catalogo/pedido_exitoso.html', {'pedido': pedido, 'total_precio': pedido.total()})
 
 @login_required

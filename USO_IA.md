@@ -129,3 +129,9 @@ La IA microsoft me indica agregar la sección mis_pedidos al menú dinamico
 solución con in-line suggestions:
 dentro del { %if user.is_authenticated %} agrego /href="{% url 'mis_pedidos' %}">Mis pedidos/
  
+Prompt 10 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+Como protejo el comprobante cuando el pedido es registrado correctamente.
+Resultado IA:
+La IA copilot Microsoft  me indicó modificar la vista pedido_exitoso() para filtrar el comprobante por código y usuario autenticado al mismo tiempo. De esta forma, un usuario solamente puede acceder a los comprobantes asociados a su cuenta, mejorando la seguridad y evitando el acceso a compras pertenecientes a otros usuarios.
+Solución:
+Añado en la definición de pedido_exitoso @login_required y en /pedido=get_object_or_404/ agrego /usuario=request.user/ para proteger que solo el usuario que realizo el pedido pueda accdeder a ese comprobante.
