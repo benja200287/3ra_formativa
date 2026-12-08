@@ -100,4 +100,8 @@ como implemento el cierre de sesión logout.
 resultado IA:
 La IA me indicó modificar la plantilla base.html incorporando una estructura condicional mediante user.is_authenticated para mostrar diferentes opciones de navegación según el estado de autenticación del usuario. Se agregó la visualización del nombre del usuario autenticado junto con la opción de cerrar sesión cuando existe una sesión activa. En caso contrario, se muestran las opciones para iniciar sesión y registrarse. Esta implementación permite adaptar dinámicamente el menú de navegación y cumplir con el requisito del Taller Final relacionado con la gestión de cuentas de usuario.
 solución:
-creo un menu dinamico en base.html que permita redireccionar al inicio que de la bienvenida al usuario y que permita cerrrar sesión. además, agrego first_name del admin desde el panel de django para poder probar: Bienvenido, {{ user.first_name }}. pero cambié el orden de las opciones del menú (bienvenida, inicio y cerrar sesión)
+creo un menu dinamico en base.html que permita redireccionar al inicio que de la bienvenida al usuario y que permita cerrrar sesión. además, agrego first_name del admin desde el panel de django para poder probar: Bienvenido, {{ user.first_name }}. pero cambié el orden de las opciones del menú (bienvenida, inicio y cerrar sesión) 
+
+La IA copilot me indica que debiera comenzar a restringir el hacer pedidos a usuarios no autenticados y configurar la redirección al login en settings.py con LOGIN_URL = /'login'/. 
+Solución:
+implemento form /django.contrib.auth.decorators import login_ required/ y agrego @login_required sobre la definición de pedido e implemento la redirección del login cuando se quiere hacer un pedido sin autenticar la cuenta. 

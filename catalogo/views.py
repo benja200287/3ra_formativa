@@ -7,6 +7,8 @@ from .forms import PedidoForm
 from .models import Juego, Categoria, Pedido
 from rest_framework import viewsets
 from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
+from django.contrib.auth.decorators import login_required
+
 
 class JuegoViewSet(viewsets.ModelViewSet):
     queryset = Juego.objects.all()
@@ -41,6 +43,7 @@ def detalle(request, juego_id):
     juego = get_object_or_404(Juego, id=juego_id)
     return render(request, 'catalogo/detalle.html', {'juego': juego})
 
+@login_required
 def pedido(request, juego_id):
     juego = get_object_or_404(Juego, id=juego_id)
     if request.method == 'POST':
@@ -94,3 +97,4 @@ def registro(request):
     else:
         form = RegistroForm()
     return render(request, 'catalogo/registro.html', {'form': form})
+
