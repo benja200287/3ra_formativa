@@ -11,7 +11,7 @@ from django.contrib.auth.decorators import login_required
 
 
 class JuegoViewSet(viewsets.ModelViewSet):
-    queryset = Juego.objects.all()
+    queryset = Juego.objects.filter(disponible=True)
     serializer_class = JuegoSerializer
 
 class CategoriaViewSet(viewsets.ModelViewSet):

@@ -151,3 +151,10 @@ resultado IA:
 El problema no es el login en sí. Django intenta enviarte a: /accounts/profile/ en settings agrega /LOGIN_REDIRECT_URL = 'inicio'/
 Solución:
 agregue el /LOGIN_REDIRECT_URL = 'inicio'/ en settings.py y ahora si redirecciona al inicio.
+
+Prompt 11 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+cuando ingreso a /api/juegos/ este muestra juegos que tienen disponible=false que debo agregar para que muestre solo los juegos disponibles.
+resultado IA:
+La IA me indico cambia el Juego.objects.all() por Juego.objects.filter(disponible=True) para mostrar solo los juegos disponibles.
+solución:
+cambio el Juego.objects.all() que muestra todos los juegos por el Juegos.objects.filter(disponible=true) para mostrar solo los que estan disponibles.
