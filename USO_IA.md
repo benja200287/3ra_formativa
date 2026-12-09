@@ -152,9 +152,17 @@ El problema no es el login en sí. Django intenta enviarte a: /accounts/profile/
 Solución:
 agregue el /LOGIN_REDIRECT_URL = 'inicio'/ en settings.py y ahora si redirecciona al inicio.
 
-Prompt 11 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+Prompt 12 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
 cuando ingreso a /api/juegos/ este muestra juegos que tienen disponible=false que debo agregar para que muestre solo los juegos disponibles.
 resultado IA:
 La IA me indico cambia el Juego.objects.all() por Juego.objects.filter(disponible=True) para mostrar solo los juegos disponibles.
 solución:
 cambio el Juego.objects.all() que muestra todos los juegos por el Juegos.objects.filter(disponible=true) para mostrar solo los que estan disponibles.
+
+Prompt 13 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+la api no permite buscar un juego especifico al realizar la busqueda devuelve todos los juegos disponibles ej: http://127.0.0.1:8000/api/juegos/?buscar=twister | devuelve todos los juegos.
+resultado IA:
+la IA me indico implementar el método get_queryset() dentro de JuegoViewSet para personalizar los datos que devuelve la API. Su función es obtener los juegos disponibles y permitir realizar búsquedas por nombre utilizando parámetros enviados en la URL. Para ello se utiliza self.request.GET.get('buscar'), que obtiene el valor enviado por el usuario en la URL, y posteriormente se aplica nombre__icontains para filtrar los juegos cuyo nombre contiene el texto buscado. Gracias a esta implementación, la API puede responder consultas como:
+
+Solución:
+Implemente el método get_queryset() dentro de views.py en JuegoViewSet. por lo tanto, la función ahora si filtra por el nombre del juego usando el nombre_icontains, lo que permite realizar las busquedas. y se hace el return del queryset filtrado para que la api devuelva únicamente los juegos que coincidan con el texto buscados que existen en la base de datos.

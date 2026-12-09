@@ -11,8 +11,16 @@ from django.contrib.auth.decorators import login_required
 
 
 class JuegoViewSet(viewsets.ModelViewSet):
-    queryset = Juego.objects.filter(disponible=True)
     serializer_class = JuegoSerializer
+    
+    def get_queryset(self):
+        queryset = Juego.objects.filter(disponible=True)
+
+        buscar = self.request.GET.get('buscar')
+        if buscar:
+            queryset = queryset.filter(nombre__icontains=buscar)
+        return queryset
+
 
 class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.all()
