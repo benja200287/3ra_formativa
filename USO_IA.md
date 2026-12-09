@@ -166,3 +166,10 @@ la IA me indico implementar el método get_queryset() dentro de JuegoViewSet par
 
 Solución:
 Implemente el método get_queryset() dentro de views.py en JuegoViewSet. por lo tanto, la función ahora si filtra por el nombre del juego usando el nombre_icontains, lo que permite realizar las busquedas. y se hace el return del queryset filtrado para que la api devuelva únicamente los juegos que coincidan con el texto buscados que existen en la base de datos.
+
+Prompt 14 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+la IA no permite filtrar por id o nombre de categoria.
+resultado IA:
+La IA me indicó agregar un segundo filtro opcional llamado categoria. Cuando el usuario envía el parámetro en la URL, el QuerySet se filtra utilizando categoria_id. Como los filtros se aplican sobre el mismo QuerySet, es posible combinar categoría y nombre en una sola consulta.
+solución:
+la IA me indica que por mi modelo categoria lo mejor es filtrar por el id de la categoria, se usa el mismo método que se uso para filtrar juegos por nombre cambiando buscar por categorias.

@@ -15,6 +15,9 @@ class JuegoViewSet(viewsets.ModelViewSet):
     
     def get_queryset(self):
         queryset = Juego.objects.filter(disponible=True)
+        categorias = self.request.GET.get('categoria')
+        if categorias:
+            queryset = queryset.filter(categoria_id=categorias)
 
         buscar = self.request.GET.get('buscar')
         if buscar:
