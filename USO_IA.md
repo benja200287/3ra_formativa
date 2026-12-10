@@ -173,3 +173,10 @@ resultado IA:
 La IA me indicó agregar un segundo filtro opcional llamado categoria. Cuando el usuario envía el parámetro en la URL, el QuerySet se filtra utilizando categoria_id. Como los filtros se aplican sobre el mismo QuerySet, es posible combinar categoría y nombre en una sola consulta.
 solución:
 la IA me indica que por mi modelo categoria lo mejor es filtrar por el id de la categoria, se usa el mismo método que se uso para filtrar juegos por nombre cambiando buscar por categorias.
+
+Prompt 15 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+el sistema no tiene restricción de permisos. es decir, cualquier persona puede modificar o eliminar un juego donde agrego la restricción de rutas y entrego access token y refresh token.
+resultado IA:
+La IA me facilito la configuración inicial de JWT en Django REST Framework. me sugirió agregar JWTAuthentication como mecanismo de autenticación predeterminado y configurar el tiempo de vida del token de acceso en 30 minutos mediante la sección SIMPLE_JWT del archivo settings.py, de acuerdo con los requisitos de la API privada.
+Solución:
+En settings.py configuré Django REST Framework para utilizar autenticación JWT mediante JWTAuthentication. Además, definí una duración máxima de 30 minutos para el token de acceso usando ACCESS_TOKEN_LIFETIME, cumpliendo con el requisito solicitado por el taller. y configuro el REFRESH_TOKEN_LIFETIME con duración de 1 dia para obtener un nuevo token de acceso cuando ya expirá. 
