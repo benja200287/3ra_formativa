@@ -185,3 +185,11 @@ La IA me sugiere que registre las rutas para que los usuarios puedan obtener los
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView. ademas, Se configuró JWTAuthentication en settings.py y se agregaron las rutas /api/token/ y /api/token/refresh/. La primera permite obtener un access token y un refresh token utilizando las credenciales del usuario, mientras que la segunda permite renovar el access token cuando este expira.
 solución:
 from rest_framework_simplejwt.views /importo en urls.py/catalogo la vista en simple JWT./ import TokenObtainPairView /este se encarga de recibir las credenciales de usuario y contraseña, valida las credenciales, genera automaticamente token de acceso y de renovación y los devuelve en formato JSON y el TokenRefreshView devuelve una vista que permite renovar el acceso vencido usando el refresh de de un token valido. luego, importo el path correspondiente para poder navegar entre las rutas path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'), path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh').
+
+Prompt 16 (USO IA COPILOT MICROSOFT/IN-LINE SUGGESTIONS COPILOT GITHUB):
+como protejo las rutas para evitar que cualquiera pueda a acceder a las rutas
+resultado IA:
+la IA me indico a importar: from rest_framework.permissions import IsAuthenticatedOrReadOnly y agregar permission_classes = [IsAuthenticatedOrReadOnly] en las clases JuegoViewSet y CategoriaViewSet. para permitir consultas públicas mediante GET y restringir las operaciones de escritura (POST, PUT y PATCH) a usuarios autenticados. 
+solución:
+importo en views.py /from rest_framework.permissions import IsAuthenticatedOrReadOnly/ es un permiso de Django REST framework que permite que uno como usuario solo pueda obtener los juegos para todos los usuarios pero exige autenticación para operaciones como  crear, modificar o actualizar registros a través de la API.
+la IA me habia indicado poner permission_classes = [IsAuthenticatedOrReadOnly] en el JuegoViewSet y en CategoriaViewSet. pero no en PedidosViewSet por lo tanto lo agregue por que pedido es una vista que más se debe de proteger. 
