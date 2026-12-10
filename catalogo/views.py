@@ -9,7 +9,7 @@ from rest_framework import viewsets
 from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
 from django.contrib.auth.decorators import login_required
 from rest_framework.permissions import IsAuthenticatedOrReadOnly 
-
+from rest_framework.permissions import IsAuthenticated
 
 class JuegoViewSet(viewsets.ModelViewSet):
     serializer_class = JuegoSerializer
@@ -35,7 +35,7 @@ class CategoriaViewSet(viewsets.ModelViewSet):
 class PedidoViewSet(viewsets.ModelViewSet):
     queryset = Pedido.objects.all()
     serializer_class = PedidoSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticated]
 
 # Create your views here.
 def inicio(request):

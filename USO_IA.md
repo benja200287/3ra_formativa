@@ -193,3 +193,5 @@ la IA me indico a importar: from rest_framework.permissions import IsAuthenticat
 solución:
 importo en views.py /from rest_framework.permissions import IsAuthenticatedOrReadOnly/ es un permiso de Django REST framework que permite que uno como usuario solo pueda obtener los juegos para todos los usuarios pero exige autenticación para operaciones como  crear, modificar o actualizar registros a través de la API.
 la IA me habia indicado poner permission_classes = [IsAuthenticatedOrReadOnly] en el JuegoViewSet y en CategoriaViewSet. pero no en PedidosViewSet por lo tanto lo agregue por que pedido es una vista que más se debe de proteger. 
+
+Encuentro el error de que en pedidos me deja ver y el sistema no deberia permitir ver los pedidos hechos por otros usuarios por lo tanto la IA me indica que debo cambiar en pedido e importar el from rest_framework.permissions import [IsAuthenticated] y agregarlo al ViewSet de pedidos.

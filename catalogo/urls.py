@@ -5,6 +5,7 @@ from rest_framework.routers import DefaultRouter
 from django.contrib.auth import views as auth_views
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+
 router = DefaultRouter()
 router.register(r'categorias', views.CategoriaViewSet, basename='categoria')
 router.register(r'juegos', views.JuegoViewSet, basename='juego')
