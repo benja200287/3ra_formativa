@@ -3,6 +3,7 @@ from . import views
 from .views import JuegoViewSet, CategoriaViewSet, PedidoViewSet
 from rest_framework.routers import DefaultRouter
 from django.contrib.auth import views as auth_views
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 router = DefaultRouter()
 router.register(r'categorias', views.CategoriaViewSet, basename='categoria')
@@ -19,5 +20,7 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='catalogo/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='inicio'), name='logout'),
     path('mis_pedidos/', views.mis_pedidos, name='mis_pedidos'),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
  
