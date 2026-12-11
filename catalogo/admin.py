@@ -25,9 +25,26 @@ class JuegoAdmin(admin.ModelAdmin):
 
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
-    list_display = ('codigo', 'juego', 'nombre_cliente', 'email_cliente', 'telefono_cliente', 'cantidad', 'fecha_pedido', 'precio_unitario_clp', 'precio_total_clp')
-    list_filter = ('juego',)
-    search_fields = ('codigo', 'nombre_cliente', 'email_cliente')
+    list_display = (
+        'codigo',
+        'usuario',
+        'juego',
+        'nombre_cliente',
+        'email_cliente',
+        'telefono_cliente',
+        'cantidad',
+        'fecha_pedido',
+        'precio_unitario_clp',
+        'precio_total_clp',
+    )
+    list_filter = ('usuario', 'juego')
+    search_fields = (
+        'codigo',
+        'usuario__username',
+        'nombre_cliente',
+        'email_cliente',
+    )
+    list_select_related = ('usuario', 'juego')
 
     @admin.display(description='Precio Unitario')
     def precio_unitario_clp(self, obj):
