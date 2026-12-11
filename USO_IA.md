@@ -201,3 +201,8 @@ Para registrarme no existia el registro.html por lo tanto extiendo de la base.ht
 le digo a copilot que reordene y diseñe el formulario de acuerdo al diseño que hay en al hacer un pedido. ya que, in-line suggetions hicimos la base muy basica. además, noto que formulario muestra contraseña en ingles por lo tanto agrego  label='Contraseña' para que se vea en español.
 solución:
 se ve un formulario mas ordenado y llamativo. al registrarse ya no me da error: TemplateDoesNotExist.
+
+Prompt 18 (COPILOT GITHUB):
+el campo nombre no es obligatorio y como agrego las validaciones de contraseñas de django en el forms.py de registroForm.py
+resultado IA:
+el formulario ahora tiene validaciones para que el nombre sea obligatorio, las contraseñas ahora deben coincidir y cumplen las reglas definidas por django usando validate_password() los errores de sintaxis se muestran directamente en el formulario y no afecta la vista de registro.
