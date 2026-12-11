@@ -5,7 +5,7 @@ from django.contrib.auth import login
 from .forms import RegistroForm
 from .forms import PedidoForm
 from .models import Juego, Categoria, Pedido
-from rest_framework import viewsets
+from rest_framework import mixins, viewsets
 from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
 from django.contrib.auth.decorators import login_required
 from rest_framework.permissions import (
@@ -27,7 +27,12 @@ class IsStaffOrReadOnly(BasePermission):
         )
 
 
-class JuegoViewSet(viewsets.ModelViewSet):
+class JuegoViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    viewsets.GenericViewSet,
+):
     serializer_class = JuegoSerializer
     permission_classes = [IsStaffOrReadOnly]
     http_method_names = ['get', 'patch', 'head', 'options']
@@ -47,13 +52,22 @@ class JuegoViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-class CategoriaViewSet(viewsets.ReadOnlyModelViewSet):
+class CategoriaViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    viewsets.GenericViewSet,
+):
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
     permission_classes = [AllowAny]
 
 
-class PedidoViewSet(viewsets.ModelViewSet):
+class PedidoViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    viewsets.GenericViewSet,
+):
     serializer_class = PedidoSerializer
     permission_classes = [IsAuthenticated]
     http_method_names = ['get', 'post', 'head', 'options']

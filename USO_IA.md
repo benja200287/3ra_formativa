@@ -242,3 +242,8 @@ La IA me oriento en donde poner cada configuración de seguridad de acuerdo al t
 -STATIC_ROOT en staticfiles/.
 -JWT de acceso con duración de 30 minutos.
 -.env y .env.* ignorados por Git.
+
+23 (COPILOT GITHUB):
+el modelo vista estan usando ModelViewSet pero para que la API tenga permisos mas precisos debe usar mixins.
+resultado IA:
+Implemento GenericViewSet junto con mixins para elegir exactamente las acciones permitidas. Por ejemplo, JuegoViewSet tiene ListModelMixin, RetrieveModelMixin y UpdateModelMixin, pero no CreateModelMixin ni DestroyModelMixin. Esto evita que la API permita crear o eliminar juegos. ModelViewSet habría activado todas las operaciones CRUD automáticamente, por lo que sería más fácil permitir acciones que el taller no pide.
