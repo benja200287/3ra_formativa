@@ -12,83 +12,165 @@
             font-family: Arial, sans-serif;
         }
 
-        header {
+        .app-shell {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .sidebar {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 1rem clamp(1rem, 5vw, 4rem);
-            background: #fff;
-            border-bottom: 1px solid #e1e7e8;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            background: #244b46;
+            color: #fff;
         }
 
-        header h1 {
+        .sidebar__marca {
             margin: 0;
-            color: #244b46;
-            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            padding: 0 0.75rem 1.25rem;
+            color: #fff;
+            font-size: 1.35rem;
+            line-height: 1.25;
         }
 
-        header nav ul {
+        .sidebar__usuario {
+            margin: 0 0 1rem;
+            padding: 0.8rem 0.75rem;
+            border-radius: 8px;
+            background: rgb(255 255 255 / 10%);
+            color: #e8f1ed;
+            font-size: 0.9rem;
+        }
+
+        .sidebar nav ul {
             margin: 0;
             padding: 0;
             list-style: none;
         }
 
-        header nav a {
-            color: #244b46;
-            font-weight: 600;
-            text-decoration: none;
+        .sidebar nav li {
+            margin-bottom: 0.35rem;
         }
 
-        main {
+        .sidebar nav a,
+        .sidebar__logout {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar__logout:hover {
+            background: rgb(255 255 255 / 12%);
+        }
+
+        .sidebar__footer {
+            margin-top: auto;
+            padding: 1.25rem 0.75rem 0;
+            color: #b9d0cb;
+            font-size: 0.78rem;
+        }
+
+        .content {
+            min-width: 0;
+        }
+
+        .content__main {
             width: min(1120px, 100%);
             margin: 0 auto;
             padding: 2rem clamp(1rem, 4vw, 2rem);
         }
 
-        footer {
+        .content__footer {
             padding: 1rem;
             color: #65716f;
             text-align: center;
         }
 
-        @media (max-width: 640px) {
-            header {
-                align-items: flex-start;
-                flex-direction: column;
+        @media (max-width: 760px) {
+            .app-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                padding: 1rem;
+            }
+
+            .sidebar__marca {
+                padding-bottom: 0.8rem;
+            }
+
+            .sidebar nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem;
+            }
+
+            .sidebar nav li {
+                margin: 0;
+            }
+
+            .sidebar nav a,
+            .sidebar__logout {
+                width: auto;
+            }
+
+            .sidebar__footer {
+                display: none;
             }
         }
     </style>
     {% block styles %}{% endblock %}
 </head>
 <body>
-    <header>
-        <h1>Tienda de juegos de mesas</h1>
-        <nav>
-            <ul>
-            {%if user.is_authenticated %}
-                    <li>Bienvenido, {{ user.first_name }}</li>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <h1 class="sidebar__marca">Tienda de juegos de mesas</h1>
+
+            {% if user.is_authenticated %}
+                <p class="sidebar__usuario">Bienvenido, {{ user.first_name|default:user.username }}</p>
+            {% endif %}
+
+            <nav aria-label="Menú principal">
+                <ul>
                     <li><a href="{% url 'inicio' %}">Inicio</a></li>
-                    <li><a href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
-                    <li>
-                        <form action="{% url 'logout' %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit">Cerrar sesión</button>
-                        </form>
-                    </li>
-                {% else %}
-                    <li><a href="{% url 'inicio' %}">Inicio</a></li>
-                    <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
-                    <li><a href="{% url 'registro' %}">Registrarse</a></li>
-                {% endif %}
-            </ul>
-        </nav>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-    <footer>
-        <p>&copy; 2026 Tienda de Juegos. Benjamin Morales Yañez.</p>
-    </footer>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+                        <li>
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button class="sidebar__logout" type="submit">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+                        <li><a href="{% url 'registro' %}">Registrarse</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+
+            <p class="sidebar__footer">Catálogo de juegos de mesa</p>
+        </aside>
+
+        <div class="content">
+            <main class="content__main">
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="content__footer">
+                <p>&copy; 2026 Tienda de Juegos. Benjamin Morales Yañez.</p>
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
