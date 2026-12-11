@@ -8,15 +8,35 @@ from .models import Juego, Categoria, Pedido
 from rest_framework import viewsets
 from .serializers import JuegoSerializer, CategoriaSerializer, PedidoSerializer
 from django.contrib.auth.decorators import login_required
-from rest_framework.permissions import IsAuthenticatedOrReadOnly 
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import (
+    AllowAny,
+    BasePermission,
+    IsAuthenticated,
+    SAFE_METHODS,
+)
+
+
+class IsStaffOrReadOnly(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            request.method in SAFE_METHODS
+            or (
+                request.user.is_authenticated
+                and request.user.is_staff
+            )
+        )
+
 
 class JuegoViewSet(viewsets.ModelViewSet):
     serializer_class = JuegoSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsStaffOrReadOnly]
+    http_method_names = ['get', 'patch', 'head', 'options']
 
     def get_queryset(self):
-        queryset = Juego.objects.filter(disponible=True)
+        queryset = Juego.objects.all()
+        if not self.request.user.is_staff:
+            queryset = queryset.filter(disponible=True)
+
         categorias = self.request.GET.get('categoria')
         if categorias:
             queryset = queryset.filter(categoria_id=categorias)
@@ -27,15 +47,22 @@ class JuegoViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-class CategoriaViewSet(viewsets.ModelViewSet):
+class CategoriaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [AllowAny]
+
 
 class PedidoViewSet(viewsets.ModelViewSet):
-    queryset = Pedido.objects.all()
     serializer_class = PedidoSerializer
     permission_classes = [IsAuthenticated]
+    http_method_names = ['get', 'post', 'head', 'options']
+
+    def get_queryset(self):
+        return Pedido.objects.filter(usuario=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(usuario=self.request.user)
 
 # Create your views here.
 def inicio(request):

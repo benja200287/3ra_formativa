@@ -215,3 +215,10 @@ Solución IA:
 -en JuegoSerializer: categoria devuelve el nombre legible. agotado indica si el juego está agotado y imagen devuelve una URL completa 
 
 -en pedido: Protege los datos internos con read_only, Valida cantidad, disponibilidad y stock, Obtiene el usuario desde request.user, Usa transaction.atomic() y select_for_update(), para actualizar stock de forma segura, Descuenta el stock y marca disponible=False al llegar a cero y guarda el pedido con nombre, correo y precio del usuario/juego.
+
+Prompt 20 (COPILOT GITHUB):
+revisa mi views.py en JuegoViewSet y CategoriaViewSet, revisa que la API sea publica solo que se pueda ver, no crear, no modificar ni eliminar. Para usuarios sin sesión o que no sean staff. además, haz que los usuarios staff autenticados vean los juegos no disponibles y puedan hacer PATCH a un juegos. mientras que el usuario autenticado que no sea staff reciba error 403  al intentar modificar un juego. y en PedidoViewSet que las funciones que se permitan sean GET y POST sobre los pedidos propios asigna el usuario al pedido desde la creación con request.user y cuando se haga DELETE responda con error 405
+Solución:
+en JuegoViewSet: GET es publico y muestra solo juegos disponibles para usuarios STAFF pueden ver los no disponibles, solo STAFF puede hacer patch sobre los juegos. usuario que intente modificar un juego y no es STAFF recibe error 403. usuario sin sesión recibe 401.
+en CategoriaViewSet: cambia a ReadOnlyModelViewSet lo cual solo permite ver las categorias queda como una API publica.
+en PedidoViewSet: solo permite que accedan a ella usuarios autenticadosm geti lista los pedidos realizados por el usuario que accede al sistema. POST al hacer un pedido se le asigna el usuario desde el request.user. solo permite el GET y POST. DELETE responde con 405.
