@@ -222,3 +222,23 @@ Solución:
 en JuegoViewSet: GET es publico y muestra solo juegos disponibles para usuarios STAFF pueden ver los no disponibles, solo STAFF puede hacer patch sobre los juegos. usuario que intente modificar un juego y no es STAFF recibe error 403. usuario sin sesión recibe 401.
 en CategoriaViewSet: cambia a ReadOnlyModelViewSet lo cual solo permite ver las categorias queda como una API publica.
 en PedidoViewSet: solo permite que accedan a ella usuarios autenticadosm geti lista los pedidos realizados por el usuario que accede al sistema. POST al hacer un pedido se le asigna el usuario desde el request.user. solo permite el GET y POST. DELETE responde con 405.
+
+Prompt 21 (COPILOT GITHUB):
+ordena el display de admin.py para añadir el usuario y username para filtrar por usuario y juego.
+Resultado IA:
+la ia añadio usuario al list display y permite busqueda por usuario. además, añadio un list_select_related para optimizar las consultas o busquedas a usuarios y juegos.
+
+Prompt 22 (COPILOT GITHUB):
+Orientame en configurar la seguridad y el uso de archivos estaticos del sistema.
+Solución:
+La IA me oriento en donde poner cada configuración de seguridad de acuerdo al taller. ademas, quito archivos .env .env.*
+-SECRET_KEY desde la variable SECRET_KEY.
+-DJANGO_ENV=production para activar configuración de producción.
+-DEBUG=False por defecto en producción.
+-DJANGO_ALLOWED_HOSTS para dominios permitidos.
+-DJANGO_CSRF_TRUSTED_ORIGINS para formularios CSRF.
+-localhost, 127.0.0.1 y [::1] en desarrollo.
+-WhiteNoise para servir archivos estáticos.
+-STATIC_ROOT en staticfiles/.
+-JWT de acceso con duración de 30 minutos.
+-.env y .env.* ignorados por Git.
