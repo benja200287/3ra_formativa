@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.models import User
 
 class RegistroForm(forms.ModelForm):
-    password = forms.CharField(widget=forms.PasswordInput)
+    password = forms.CharField(widget=forms.PasswordInput, label='Contraseña')
     password_confirm = forms.CharField(widget=forms.PasswordInput, label='Confirmar contraseña')
 
     class Meta:

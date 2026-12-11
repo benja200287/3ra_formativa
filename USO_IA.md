@@ -195,3 +195,9 @@ importo en views.py /from rest_framework.permissions import IsAuthenticatedOrRea
 la IA me habia indicado poner permission_classes = [IsAuthenticatedOrReadOnly] en el JuegoViewSet y en CategoriaViewSet. pero no en PedidosViewSet por lo tanto lo agregue por que pedido es una vista que más se debe de proteger. 
 
 Encuentro el error de que en pedidos me deja ver y el sistema no deberia permitir ver los pedidos hechos por otros usuarios por lo tanto la IA me indica que debo cambiar en pedido e importar el from rest_framework.permissions import [IsAuthenticated] y agregarlo al ViewSet de pedidos.
+
+Para registrarme no existia el registro.html por lo tanto extiendo de la base.html para hacer la vista del registro.
+ Prompt 17 ( COPILOT GITHUB):
+le digo a copilot que reordene y diseñe el formulario de acuerdo al diseño que hay en al hacer un pedido. ya que, in-line suggetions hicimos la base muy basica. además, noto que formulario muestra contraseña en ingles por lo tanto agrego  label='Contraseña' para que se vea en español.
+solución:
+se ve un formulario mas ordenado y llamativo. al registrarse ya no me da error: TemplateDoesNotExist.
