@@ -206,3 +206,12 @@ Prompt 18 (COPILOT GITHUB):
 el campo nombre no es obligatorio y como agrego las validaciones de contraseñas de django en el forms.py de registroForm.py
 resultado IA:
 el formulario ahora tiene validaciones para que el nombre sea obligatorio, las contraseñas ahora deben coincidir y cumplen las reglas definidas por django usando validate_password() los errores de sintaxis se muestran directamente en el formulario y no afecta la vista de registro.
+
+Prompt 19 (COPILOT GITHUB):
+Mejora la serialización de los modelos por que al principio del taller solo hice la definición pero especifique el que se mostraba al consulta la API.
+Solución IA:
+-en CategoriaSerializer: devuelve id, nombre y descripcion. 
+
+-en JuegoSerializer: categoria devuelve el nombre legible. agotado indica si el juego está agotado y imagen devuelve una URL completa 
+
+-en pedido: Protege los datos internos con read_only, Valida cantidad, disponibilidad y stock, Obtiene el usuario desde request.user, Usa transaction.atomic() y select_for_update(), para actualizar stock de forma segura, Descuenta el stock y marca disponible=False al llegar a cero y guarda el pedido con nombre, correo y precio del usuario/juego.
