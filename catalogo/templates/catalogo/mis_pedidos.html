@@ -25,14 +25,67 @@
         }
 
         @media (max-width: 760px) {
-            .pedidos-wrapper {
-                margin: 0 -1rem;
-                padding: 0 1rem;
-            }
 
-            .pedidos-table {
-                min-width: 620px;
-            }
+    .pedidos-wrapper {
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pedidos-table,
+    .pedidos-table tbody,
+    .pedidos-table tr,
+    .pedidos-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .pedidos-table thead {
+        display: none;
+    }
+
+    .pedidos-table {
+        border: none;
+        background: transparent;
+    }
+
+    .pedidos-table tr {
+        background: #fff;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .pedidos-table td {
+        border: none;
+        padding: .5rem 0;
+    }
+
+    .pedidos-table td:nth-child(1)::before {
+        content: "Código: ";
+        font-weight: bold;
+    }
+
+    .pedidos-table td:nth-child(2)::before {
+        content: "Juego: ";
+        font-weight: bold;
+    }
+
+    .pedidos-table td:nth-child(3)::before {
+        content: "Fecha: ";
+        font-weight: bold;
+    }
+
+    .pedidos-table td:nth-child(4)::before {
+        content: "Cantidad: ";
+        font-weight: bold;
+    }
+
+    .pedidos-table td:nth-child(5)::before {
+        content: "Total: ";
+        font-weight: bold;
+    }
         }
     </style>
 {% endblock %}

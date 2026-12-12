@@ -257,3 +257,8 @@ La IA convirtio el mmenu que estaba en la parte superior derecha en un menú lat
 reordena el menu dinamico para que sea un menu sandwich en dispositivos moviles. que en dispositivos moviles si apreto fuera del menu el menu se cierre. ademas, mejora la responsividad haciendo que el sistema se vea bien en movil, tablet y pc
 solución:
 la IA reordeno el menú lo hizo sandwich se cierra cuando uno toca fuera de el. el sistema se no se deforma en dispositivos moviles y tablets.
+
+26 (COPILOT GITHUB):
+La web no permite que se vea completamente la tabla de mis pedidos y corta el header que contiene el icono del menú.
+Solución IA:
+Se implementó una mejora de responsividad en la vista Mis Pedidos. En dispositivos móviles, la tabla tradicional se transforma en un formato tipo tarjeta para evitar desbordamientos horizontales y mejorar la legibilidad. Cada pedido muestra claramente su código, juego, fecha, cantidad y total, adaptándose al ancho disponible de la pantalla. Además, se ajustó el diseño para facilitar la visualización y navegación en dispositivos de menor resolución.

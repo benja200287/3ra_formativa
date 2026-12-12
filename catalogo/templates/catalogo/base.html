@@ -98,9 +98,15 @@
         }
 
         .content__footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
             padding: 1rem;
             color: #65716f;
-            text-align: center;
+        }
+        .content__footer p {
+           margin: 0;
         }
 
         @media (max-width: 760px) {
@@ -119,9 +125,13 @@
             }
 
             .mobile-header__marca {
-                color: #244b46;
-                font-size: 1.05rem;
+                flex: 1;
+                min-width: 0;
+                font-size: 0.95rem;
                 font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .menu-toggle {
@@ -206,7 +216,13 @@
             }
 
             .content__main {
-                padding: 1.25rem 1rem 2rem;
+                width: 100%;
+                padding: .75rem;
+                box-sizing: border-box;
+            }
+            .content {
+                width: 100%;
+                overflow-x: hidden;
             }
 
             body.menu-open {
