@@ -243,31 +243,31 @@ La IA me oriento en donde poner cada configuración de seguridad de acuerdo al t
 -JWT de acceso con duración de 30 minutos.
 -.env y .env.* ignorados por Git.
 
-23 (COPILOT GITHUB):
+Prompt 23 (COPILOT GITHUB):
 el modelo vista estan usando ModelViewSet pero para que la API tenga permisos mas precisos debe usar mixins.
 resultado IA:
 Implemento GenericViewSet junto con mixins para elegir exactamente las acciones permitidas. Por ejemplo, JuegoViewSet tiene ListModelMixin, RetrieveModelMixin y UpdateModelMixin, pero no CreateModelMixin ni DestroyModelMixin. Esto evita que la API permita crear o eliminar juegos. ModelViewSet habría activado todas las operaciones CRUD automáticamente, por lo que sería más fácil permitir acciones que el taller no pide.
 
-24 (COPILOT GITHUB):
+Prompt 24 (COPILOT GITHUB):
 ordena el menu en un panel larteral como menu dinamico y el formulario de inicio debe seguir el formato de los otros formularios.
 Solución:
 La IA convirtio el mmenu que estaba en la parte superior derecha en un menú lateral dinámico que sigue que cuando no hay sesion iniciada muestra: Una bievenida con el first_name de usuario, inicio, mis pedidos y cerrar sesión cuando no hay sesión: muestra inicio, iniciar sesión y registrarse. sigue, el next que cuando quiero hacer un pedido pero tengo que iniciar sesión, si inicio sesión el sistema me redirige al pedido que queria registrar. ademas, rediseño el formulario de inicio de sesión el cual sigue la estetica del sistema.
 
-25 (COPILOT GITHUB):
+Prompt 25 (COPILOT GITHUB):
 reordena el menu dinamico para que sea un menu sandwich en dispositivos moviles. que en dispositivos moviles si apreto fuera del menu el menu se cierre. ademas, mejora la responsividad haciendo que el sistema se vea bien en movil, tablet y pc
 solución:
 la IA reordeno el menú lo hizo sandwich se cierra cuando uno toca fuera de el. el sistema se no se deforma en dispositivos moviles y tablets.
 
-26 (COPILOT GITHUB):
+Prompt 26 (COPILOT GITHUB):
 La web no permite que se vea completamente la tabla de mis pedidos y corta el header que contiene el icono del menú.
 Solución IA:
 Se implementó una mejora de responsividad en la vista Mis Pedidos. En dispositivos móviles, la tabla tradicional se transforma en un formato tipo tarjeta para evitar desbordamientos horizontales y mejorar la legibilidad. Cada pedido muestra claramente su código, juego, fecha, cantidad y total, adaptándose al ancho disponible de la pantalla. Además, se ajustó el diseño para facilitar la visualización y navegación en dispositivos de menor resolución.
 
-26 (COPILOT GITHUB):
+Prompt 27(COPILOT GITHUB):
 en mis pedidos el precio total no se muestra formateado en pesos chilenos.
 Se agregó una transformación en la vista mis_pedidos para formatear el valor total de cada pedido antes de enviarlo al template.
 
-27 (COPILOT MICROSOFT):
+Prompt 28 (COPILOT MICROSOFT):
 Al subir el repositorio a render el sistema se carga sin fotos cuando las abro en una nueva pestaña esta devuelve error 404 NOT FOUND.
 El problema que reconoce la IA es que en el render tengo DEBUG = false, y en settings.py tengo if debug settings entonces me indica cambiar eso.
 Solución:
@@ -275,3 +275,9 @@ cambio if settings.debug por urlpatterns += static(...) para poder cargar los ar
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 para poder cargar archivos estaticos correctamente.
+
+Prompt 29: (COPILOT MICROSOFT):
+En Render los archivos multimedia siguen devolviendo error 404 y no cargan las imágenes en el sitio aunque quité if settings.DEBUG: en urls.py. ¿Cuál es el error y cómo se soluciona?
+RESULTADO IA:
+Error detectado: En settings.py, al desplegar en Render con DJANGO_ENV=production, DEBUG queda en False. Aunque en urls.py se había dejado urlpatterns += static(...) sin el if settings.DEBUG:, la función django.conf.urls.static.static() comprueba internamente if not settings.DEBUG: y devuelve una lista vacía ([]). Por eso en producción no se registraba la ruta /media/ y las imágenes devolvían 404 Not Found.
+Solución: En urls.py se reemplazó static(...) por una ruta explícita con re_path y la vista django.views.static.serve, importando re, settings desde django.conf, re_path desde django.urls y serve desde django.views.static. De esta forma, cuando MEDIA_URL es una ruta local, Django registra ^media/(?P<path>.*)$ apuntando a serve con document_root=settings.MEDIA_ROOT, sirviendo las imágenes de media/ tanto en desarrollo (DEBUG=True) como en Render (DEBUG=False).
