@@ -145,9 +145,21 @@ def pedido_exitoso(request, codigo):
 
 @login_required
 def mis_pedidos(request):
-    pedidos = Pedido.objects.filter(usuario=request.user).order_by('-fecha_pedido')
-    return render(request, 'catalogo/mis_pedidos.html', {'pedidos': pedidos})
+    pedidos = Pedido.objects.filter(
+        usuario=request.user
+    ).order_by('-fecha_pedido')
 
+    for pedido in pedidos:
+        pedido.total_formateado = format(
+            int(pedido.total()),
+            ","
+        ).replace(",", ".")
+
+    return render(
+        request,
+        'catalogo/mis_pedidos.html',
+        {'pedidos': pedidos}
+    )
 
 def registro(request):
     if request.method == 'POST':

@@ -1,4 +1,5 @@
 {% extends 'catalogo/base.html' %}
+{% load humanize %}
 
 {% block styles %}
     <style>
@@ -111,7 +112,7 @@
                         <td>{{ pedido.juego.nombre }}</td>
                         <td>{{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</td>
                         <td>{{ pedido.cantidad }}</td>
-                        <td>${{ pedido.total|floatformat:2 }}</td>
+                        <td>${{ pedido.total_formateado }}</td>
                     </tr>
                 {% endfor %}
             </tbody>

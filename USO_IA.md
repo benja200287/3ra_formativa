@@ -262,3 +262,7 @@ la IA reordeno el menú lo hizo sandwich se cierra cuando uno toca fuera de el. 
 La web no permite que se vea completamente la tabla de mis pedidos y corta el header que contiene el icono del menú.
 Solución IA:
 Se implementó una mejora de responsividad en la vista Mis Pedidos. En dispositivos móviles, la tabla tradicional se transforma en un formato tipo tarjeta para evitar desbordamientos horizontales y mejorar la legibilidad. Cada pedido muestra claramente su código, juego, fecha, cantidad y total, adaptándose al ancho disponible de la pantalla. Además, se ajustó el diseño para facilitar la visualización y navegación en dispositivos de menor resolución.
+
+26 (COPILOT GITHUB):
+en mis pedidos el precio total no se muestra formateado en pesos chilenos.
+Se agregó una transformación en la vista mis_pedidos para formatear el valor total de cada pedido antes de enviarlo al template.
