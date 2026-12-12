@@ -247,3 +247,13 @@ La IA me oriento en donde poner cada configuración de seguridad de acuerdo al t
 el modelo vista estan usando ModelViewSet pero para que la API tenga permisos mas precisos debe usar mixins.
 resultado IA:
 Implemento GenericViewSet junto con mixins para elegir exactamente las acciones permitidas. Por ejemplo, JuegoViewSet tiene ListModelMixin, RetrieveModelMixin y UpdateModelMixin, pero no CreateModelMixin ni DestroyModelMixin. Esto evita que la API permita crear o eliminar juegos. ModelViewSet habría activado todas las operaciones CRUD automáticamente, por lo que sería más fácil permitir acciones que el taller no pide.
+
+24 (COPILOT GITHUB):
+ordena el menu en un panel larteral como menu dinamico y el formulario de inicio debe seguir el formato de los otros formularios.
+Solución:
+La IA convirtio el mmenu que estaba en la parte superior derecha en un menú lateral dinámico que sigue que cuando no hay sesion iniciada muestra: Una bievenida con el first_name de usuario, inicio, mis pedidos y cerrar sesión cuando no hay sesión: muestra inicio, iniciar sesión y registrarse. sigue, el next que cuando quiero hacer un pedido pero tengo que iniciar sesión, si inicio sesión el sistema me redirige al pedido que queria registrar. ademas, rediseño el formulario de inicio de sesión el cual sigue la estetica del sistema.
+
+25 (COPILOT GITHUB):
+reordena el menu dinamico para que sea un menu sandwich en dispositivos moviles. que en dispositivos moviles si apreto fuera del menu el menu se cierre. ademas, mejora la responsividad haciendo que el sistema se vea bien en movil, tablet y pc
+solución:
+la IA reordeno el menú lo hizo sandwich se cierra cuando uno toca fuera de el. el sistema se no se deforma en dispositivos moviles y tablets.

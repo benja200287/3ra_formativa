@@ -143,9 +143,27 @@
             color: #fff;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
             .pedido-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .pedido-resumen,
+            .pedido-formulario {
+                padding: 1rem;
+            }
+
+            .pedido-formulario button,
+            .pedido-enlace {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 761px) and (max-width: 1100px) {
+            .pedido-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             }
         }
     </style>

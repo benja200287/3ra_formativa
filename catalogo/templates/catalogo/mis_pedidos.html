@@ -1,7 +1,47 @@
-{% extends 'catalogo/base.html' %}{% block content %}
+{% extends 'catalogo/base.html' %}
+
+{% block styles %}
+    <style>
+        .pedidos-wrapper {
+            overflow-x: auto;
+        }
+
+        .pedidos-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .pedidos-table th,
+        .pedidos-table td {
+            padding: 0.75rem;
+            border: 1px solid #e1e7e8;
+            text-align: left;
+        }
+
+        .pedidos-table th {
+            background: #e8f1ed;
+            color: #244b46;
+        }
+
+        @media (max-width: 760px) {
+            .pedidos-wrapper {
+                margin: 0 -1rem;
+                padding: 0 1rem;
+            }
+
+            .pedidos-table {
+                min-width: 620px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
     <h2>Mis Pedidos</h2>
     {% if pedidos %}
-        <table>
+        <div class="pedidos-wrapper">
+        <table class="pedidos-table">
             <thead>
                 <tr>
                     <th>Código</th>
@@ -23,6 +63,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
     {% else %}
         <p>No tienes pedidos realizados.</p>
     {% endif %}

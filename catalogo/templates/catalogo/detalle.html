@@ -127,7 +127,7 @@
             background: #28564d;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
             .detalle {
                 grid-template-columns: 1fr;
             }
@@ -138,6 +138,22 @@
 
             .detalle__imagen img {
                 height: 210px;
+            }
+
+            .detalle__datos {
+                grid-template-columns: 1fr;
+            }
+
+            .detalle__acciones a {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 761px) and (max-width: 1100px) {
+            .detalle {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             }
         }
     </style>

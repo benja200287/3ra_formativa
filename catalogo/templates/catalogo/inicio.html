@@ -208,14 +208,35 @@
             margin-top: 0.25rem;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 760px) {
             .catalogo-filtros {
                 grid-template-columns: 1fr;
             }
 
-            header {
-                align-items: flex-start;
-                flex-direction: column;
+            .catalogo-intro h2 {
+                font-size: 1.45rem;
+            }
+
+            .catalogo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .juego-card__imagen {
+                height: 180px;
+            }
+        }
+
+        @media (min-width: 761px) and (max-width: 1100px) {
+            .catalogo-filtros {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .catalogo-filtros button {
+                grid-column: 1 / -1;
+            }
+
+            .catalogo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
     </style>
