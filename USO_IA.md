@@ -266,3 +266,12 @@ Se implementó una mejora de responsividad en la vista Mis Pedidos. En dispositi
 26 (COPILOT GITHUB):
 en mis pedidos el precio total no se muestra formateado en pesos chilenos.
 Se agregó una transformación en la vista mis_pedidos para formatear el valor total de cada pedido antes de enviarlo al template.
+
+27 (COPILOT MICROSOFT):
+Al subir el repositorio a render el sistema se carga sin fotos cuando las abro en una nueva pestaña esta devuelve error 404 NOT FOUND.
+El problema que reconoce la IA es que en el render tengo DEBUG = false, y en settings.py tengo if debug settings entonces me indica cambiar eso.
+Solución:
+cambio if settings.debug por urlpatterns += static(...) para poder cargar los archivos media correctamente y añado:
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+para poder cargar archivos estaticos correctamente.
